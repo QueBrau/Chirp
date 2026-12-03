@@ -107,11 +107,43 @@ Money always tabular-nums. Screen titles pair with a `caption` subtitle in inkSe
   surfaceAlt; active direction fills accent (up) / danger (down) with white glyph.
 - **HeroCard** — accentGradient bg, white text, radius 20. For org identity header
   and treasurer balance. Max one per screen.
-- **Floating tab bar** — surface pill container, radius 28, inset 12 horizontal /
-  8 bottom, border + shadow per card spec. Active tab: SOLID accent pill behind
-  icon+label in the CAMPUS SECONDARY (the gold moment token, read from
-  `useAppearance().campusColors`, never a hardcoded hex); inactive: inkSecondary
-  icon only. 5 tabs: Home, Chirps, Messages, Orgs, Profile.
+- **Floating tab bar** — Liquid Glass capsule (c467), radius 28, inset 12
+  horizontal / 8 bottom, card shadow. iOS 26 tab layout: icon + label on every
+  tab, selected tab in a lighter glass capsule tinted CAMPUS SECONDARY in dark
+  (the gold moment token, read from `useAppearance().campusColors`, never a
+  hardcoded hex) and accent in light. 5 tabs: Home, Chirps, Messages, Orgs,
+  Profile. The c310 notes further down are HISTORY for this bar now; their
+  contrast reasoning still governs any gold-on-light decision.
+  - **Liquid Glass (c467, Dec 2, braul: "exactly how Apple does its glassy new
+    look").** Supersedes the c310 pill layout below for this bar. On iOS 26+ the
+    container IS Apple's material: expo-glass-effect GlassView,
+    `glassEffectStyle="clear"` (braul asked for clear glass first; "regular" is
+    the one-word switch to Apple's default tab-bar glass), `isInteractive`,
+    colorScheme from our palette mode. Nothing hand-drawn is layered on it, and
+    NO card shadow under it: verified on the iOS 26.5 simulator (Dec 2), our
+    shadow made the light-mode glass read as a solid white card. Expect light
+    mode to look milky over our white cards - that is Apple's clear material on
+    white content, not a fallback; dark mode is where the refraction shows.
+  - **Fallback glass.** iOS < 26 and web: expo-blur BlurView (intensity 14) under a
+    `surface` fill at 0.05 alpha dark / 0.10 light, a bright hairline rim and a
+    one-hairline top highlight. Android: NO blur (expo-blur's Android default only
+    tints), near-opaque 0.94 fill. Any build without the needed native module
+    (every EAS build cut before c467) also gets the 0.94 fill: the bar detects
+    ExpoGlassEffect / ExpoBlurView with requireOptionalNativeModule and only then
+    requires the library, because rendering either view on a binary without it
+    red-screens (CLAUDE.md, c166).
+  - **Tabs (iOS 26 layout).** Five equal-width tabs, Feather icon (title size)
+    over a sentence-case micro label on EVERY tab. Selected: a lighter glass
+    capsule ("lens", white 0.14 dark / ink 0.07 light) behind an icon + label
+    tinted campus-secondary GOLD in dark and `accent` in light (gold on clear
+    light glass fails). Unselected: `ink` in dark, `inkSecondary` in light (UNCG
+    navy is too close to ink for the selected tab to stand out otherwise).
+  - **Legibility lives in the icons, not the fill.** Every icon and label carries a
+    soft contrasting text shadow (dark halo in dark, white halo in light). Never
+    remove it or thin the fallback fill further without re-checking icons over a
+    photo - a faint icon over live content is exactly the c310 complaint.
+  - Height budget 4 + 6 + 20 + 2 + 14 + 6 + 4 = 56, inside
+    `metrics.tabBarBoxHeight` (64), so content clearance and Fab are unchanged.
   - Was accentSoft-pill + accent icon + inkFaint inactive until Sep 4 (braul,
     board c310). Two reasons it changed, and both constrain any future edit.
     (1) The inactive icon was inkFaint — the faintest ink token in the system,
