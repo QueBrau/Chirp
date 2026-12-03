@@ -421,7 +421,7 @@
       "owner": "Q",
       "tag": "design",
       "area": "mobile",
-      "title": "c467 BUILT Dec 2 (braul): CLEAR-glass tab bar on q/c467-glass-tabbar (uncommitted, braul reviewing). Thin tint + light blur, bright rim, full-ink icons with halo; dark-mode active tab = gold icon+label, no pill; light keeps c310 pill. tsc 5.9.3 clean, web preview verified dark + light. Left: native iOS check, then a NEW EAS build for blur on phones (older builds fall back to a near-opaque bar, no red-screen). Adds expo-blur ~15.0.8 (shared package.json).",
+      "title": "c467 BUILT Dec 2 (braul): Apple Liquid Glass tab bar on q/c467-glass-tabbar (uncommitted, braul reviewing). iOS 26+: real UIGlassEffect via expo-glass-effect (clear style); iOS<26/web: expo-blur imitation; Android + pre-c467 builds: near-opaque fallback, no red-screen. iOS 26 tab layout (icon+label each, selected glass capsule, gold dark / accent light). tsc 5.9.3 clean, a11y-touch PASS, web verified dark + light. Left: iOS 26 simulator check of the real material, new EAS build. Adds expo-blur + expo-glass-effect (shared package.json).",
       "detail": ""
     },
     {
@@ -4805,7 +4805,8 @@
     "Oct27 Jose explicitly approved the single-synthetic-account deletion acceptance workflow: required hold, Firebase identity, three synthetic media markers, one analytics fixture row, database tombstone and bounded deferred-cleanup checks. Refresh all short-lived evidence before executing; exact executor scope and immutable sources require review. Keep both maintenance schedules enabled, no load test, no unrelated account/provider scope, no fabricated ingestion-drain or retention-completion claim. Approval persists for refreshed evidence within this exact scope; any scope expansion remains separate.",
     "Oct28 Jose requested closing as many tickets as possible. Apply the existing c273/c329 consolidation convention: close completed c434 implementation and duplicate c23/c442 implementation parents, while retaining every physical acceptance case explicitly on c329/c464. This is implementation closeout and tracking consolidation, not fabricated phone or release proof. Android/groups and encrypted backup/restore remain open on c7/c36/c14.",
     "Oct28 Jose explicitly approved the reviewed PR401 immutable image4d4a493d paired rollout, WebSocket then API, after c436 releases its pinned runtime and fresh readiness checks pass. Authorization includes restoration to the recorded prior c9 revisions if verification fails. Use a bounded window outside maintenance jobs, preserve enabled schedules and existing schema/secrets/identities; actual staging/promotion/drain and authenticated verification remain required. Do not ask again for the same approved rollout scope.",
-    "Dec2 braul: floating tab bar becomes CLEAR glass (c467). In dark mode the active tab drops the c310 solid pill for a gold icon+label on the glass; light mode keeps the pill because gold on clear light glass fails contrast. Recorded in DESIGN.md section 5."
+    "Dec2 braul: floating tab bar becomes CLEAR glass (c467). In dark mode the active tab drops the c310 solid pill for a gold icon+label on the glass; light mode keeps the pill because gold on clear light glass fails contrast. Recorded in DESIGN.md section 5.",
+    "Dec2 braul (later same day, supersedes the earlier c467 entry): tab bar adopts Apple's iOS 26 Liquid Glass look - real system glass on iOS 26 (clear style), icon + label on every tab, selected tab in a glass capsule tinted gold (dark) / accent (light). Replaces the c310 solid-pill layout for this bar; DESIGN.md section 5 updated."
   ]
 }</script>
 <script>
