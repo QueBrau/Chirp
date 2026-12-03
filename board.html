@@ -416,6 +416,15 @@
   ],
   "cards": [
     {
+      "id": "c468",
+      "col": "progress",
+      "owner": "Q",
+      "tag": "blocker",
+      "area": "infra",
+      "title": "c468 BLOCKER Dec 2: backend pytest (PG16) is RED for every PR - ubuntu-latest moved to ubuntu-26.04 (Nov 2026), whose newer pg_dump/pg_restore write SET transaction_timeout and the postgres:16 service rejects it; 2 tests in test_c399_local_db_encoding.py fail (3414 pass). Not a code regression: last green main run (Oct 28) was on ubuntu-24.04. Fix: pin that job to ubuntu-24.04 (one line in ci.yml), riding on PR #403. Until #403 merges, other PRs see the same 2 failures.",
+      "detail": "Found by PR #403 CI (run 47029241533). scripts/local_db_encoding.py calls pg_dump/pg_restore from PATH; a client newer than the server is also a latent failure on any dev machine with mismatched Postgres versions. Longer term: install a PG16 client explicitly in CI, or move the service to PG17+ together with prod."
+    },
+    {
       "id": "c467",
       "col": "progress",
       "owner": "Q",
