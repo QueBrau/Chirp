@@ -113,7 +113,10 @@ function environment() {
       signInWithEmailAndPassword: (...args) => env.signIn(...args),
       createUserWithEmailAndPassword: (...args) => env.signIn(...args),
     },
-    "react-native": { View: "View", Pressable: "Pressable", Modal: "Modal", Image: "Image", TextInput: "TextInput", ActivityIndicator: "ActivityIndicator", KeyboardAvoidingView: "KeyboardAvoidingView", Platform: platform, AppState: appState },
+    "react-native": { View: "View", Pressable: "Pressable", Modal: "Modal", Image: "Image", TextInput: "TextInput", ActivityIndicator: "ActivityIndicator", KeyboardAvoidingView: "KeyboardAvoidingView", Platform: platform, AppState: appState, StyleSheet: { hairlineWidth: 1, absoluteFill: {} } },
+    // c467: the tab bar probes for its native glass modules at load. null models a
+    // build without them (the fallback bar), so no expo-blur/expo-glass-effect boundary is needed.
+    "expo": { requireOptionalNativeModule: () => null },
     "react-native-safe-area-context": { useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) },
     "@expo/vector-icons": { Feather: "Feather" },
     "expo-router": { useFocusEffect: callback => { const focused = activeHook.focused !== false; activeHook.react.useEffect(() => focused ? callback() : undefined, [callback, focused]); }, useLocalSearchParams: () => env.route, useRouter: () => env.router, Redirect: "Redirect", Tabs: Object.assign(() => {}, { Screen: "Tabs.Screen" }) },

@@ -17,7 +17,14 @@ permissions:
 jobs:
   backend:
     name: backend pytest (PG16)
-    runs-on: ubuntu-latest
+    # PINNED, not ubuntu-latest (c468). tests/test_c399_local_db_encoding.py runs
+    # the runner's own pg_dump/pg_restore against the postgres:16 service below,
+    # so the image's Postgres CLIENT major must not exceed 16. ubuntu-latest moved
+    # to ubuntu-26.04 in Nov 2026, whose newer client writes
+    # `SET transaction_timeout` into dumps and PG16 rejects it on restore. 24.04
+    # ships the PG16 client and is the image this job was last green on (Oct 28).
+    # Before unpinning: make the client match the service, or move the service.
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:16
